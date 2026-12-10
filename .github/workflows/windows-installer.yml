@@ -1,0 +1,33 @@
+name: Windows installer
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Test installer verification, retry and snapshot handling
+        shell: powershell
+        run: .\tests\installer.tests.ps1
+  scientific-smoke:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [modelock_sim, PyNLO, PyFiberAmp, pyLaserPulse]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install and run the numerical smoke test
+        shell: powershell
+        env:
+          OPT_PROJECT: ${{ matrix.project }}
+        run: .\install.ps1 -Projects $env:OPT_PROJECT -Destination (Join-Path $env:RUNNER_TEMP 'Opt_sim')

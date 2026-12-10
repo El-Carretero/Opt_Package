@@ -27,7 +27,7 @@
                          "sourceBytes":  260742,
                          "overlay":  "overlays/modelock_sim",
                          "installer":  "install/install.ps1",
-                         "overlaySha256":  "bb008015abd6c96eb8edfc779ec9d3e278ad5f7b57208f81fd8ddf0a120e2f00"
+                         "overlaySha256":  "c1efb1295ca7a4c707bd139e2561704642fe37edf90c25731314558a2747771c"
                      },
                      {
                          "name":  "KLM-Sim",
@@ -118,7 +118,7 @@
                          "sourceBytes":  11214589,
                          "overlay":  "overlays/TorchOptics",
                          "installer":  "install/install.ps1",
-                         "overlaySha256":  "46e45c6a8335e616b18db7dd3b8d9b85050bf1f94c45b6b652c10def96b2464a"
+                         "overlaySha256":  "6a44d594ba787d74c6a7e1b713eeb6475f8b0003dc60dcdf339a2a66d1e41ad6"
                      },
                      {
                          "name":  "NPAmp",
@@ -157,7 +157,7 @@
                          "sourceBytes":  1250289,
                          "overlay":  "overlays/Luna.jl",
                          "installer":  "install/install.ps1",
-                         "overlaySha256":  "3687e94fd273aa925a6c73380f5bf8361ede3e717b30bdd45bace6dcd618df9a"
+                         "overlaySha256":  "a274e90caeb85d2d6c98fb3eedcb04fc25d7fd567275702f113a9c4bf82f1c4a"
                      },
                      {
                          "name":  "pychi",
@@ -183,7 +183,7 @@
                          "sourceBytes":  164631,
                          "overlay":  "overlays/PyNLO",
                          "installer":  "install/install.ps1",
-                         "overlaySha256":  "48e84183500dde53e927827064ad521cc6baf95a77a68838683168f4d14abedd"
+                         "overlaySha256":  "55790bc76eeb8d74b53b3f01a379cea38ab14ea113e50ee28c4c6a2e219eaf05"
                      },
                      {
                          "name":  "pyLaserPulse",
@@ -196,7 +196,7 @@
                          "sourceBytes":  11510189,
                          "overlay":  "overlays/pyLaserPulse",
                          "installer":  "install/install.ps1",
-                         "overlaySha256":  "080de0034e6857a9fbb270a7b85f1f11c49c8cbd42cc321d749077ae1a6213c4"
+                         "overlaySha256":  "a4c544696eb4e7fffb224146835621b4a60c8d2d34ffb8e5de0d729b98d063a3"
                      },
                      {
                          "name":  "PyFiberAmp",
@@ -209,7 +209,7 @@
                          "sourceBytes":  6039403,
                          "overlay":  "overlays/PyFiberAmp",
                          "installer":  "install/install.ps1",
-                         "overlaySha256":  "62391de6f1f3f3444323949fe829f17a81819429c0a4ffbdb11da87fed19c065"
+                         "overlaySha256":  "cba3de855929ec3bd45ca8c616d3aef096dffb142e3bea1796f8a44c815f0ee0"
                      },
                      {
                          "name":  "FEniCSx",
@@ -238,5 +238,5 @@
                          "overlaySha256":  "a9a33bff072641cb2f6b226c9fb5dc6e11765cf46a367c3e6ba739859bb29b69"
                      }
                  ],
-    "setupSha256":  "24a79994b0be800f310af919a00374f5f4214258823490b1a8fda08ca642733b"
+    "setupSha256":  "5547e2cef5c98596b03438431552876daeb4a025e233233edb7742dc00957fb5"
 }

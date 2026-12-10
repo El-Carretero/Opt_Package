@@ -57,3 +57,7 @@ output = prop_capillary(125e-6, 0.01, :He, 1;
 ## 검증
 
 `install/smoke.jl`은 실제 GNLSE 솔버로 짧은 선형 분산 전파를 계산하고 출력이 유한하며 에너지가 0.1% 내에서 보존되는지 검사한다. 실행 기록은 `install/logs/smoke.log`에 저장된다.
+
+### Windows x64 Git 전송
+
+설치기와 실행기는 Git CLI가 자식 프로세스로 실행될 때 HTTPS 전송만 허용한다. 기본 Julia Pkg는 공개 HTTPS 패키지 서버를 사용한다. Windows용 `OpenSSH_jll 10.6.2+0`에는 아직 수정판이 없는 권고가 있으므로 번들 SSH/SFTP 프로그램을 별도로 실행하지 않는다. `Git_jll 2.56.0+0`의 JLSEC-2026-2409는 32비트 Windows 아티팩트에 적용된다. [OpenSSH Windows 권고](https://osv.dev/vulnerability/JLSEC-2026-2411) · [Git 플랫폼 조건](https://osv.dev/vulnerability/JLSEC-2026-2409)

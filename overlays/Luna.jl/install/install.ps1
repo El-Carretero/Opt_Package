@@ -63,6 +63,7 @@ try {
     & $uv pip check --python $python
     if ($LASTEXITCODE) { throw 'Python dependency validation failed' }
     Set-Content -LiteralPath (Join-Path $PSScriptRoot 'logs\pip-check.log') -Value 'All installed Python packages are compatible.' -Encoding UTF8
+    $env:GIT_ALLOW_PROTOCOL = 'https'
     $env:JULIA_DEPOT_PATH = Join-Path $root '.julia'
     $env:CONDA_JL_HOME = Join-Path $root '.conda'
     $env:PYTHON = $python

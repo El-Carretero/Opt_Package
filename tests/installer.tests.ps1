@@ -89,3 +89,5 @@ Put (Join-Path $fixture 'packages.lock.json') ($manifest | ConvertTo-Json -Depth
 Assert ((Run-Installer @('-Projects','First')) -ne 0) 'Different snapshot cannot overwrite an existing installation'
 Assert ((Get-Content -LiteralPath (Join-Path $target 'First/count.txt') -Raw) -eq '2') 'Snapshot rejection leaves the environment untouched'
 Write-Host "ALL INSTALLER TESTS PASSED. Test evidence: $testRoot"
+# The final negative test leaves LASTEXITCODE nonzero after its assertion passes.
+exit 0

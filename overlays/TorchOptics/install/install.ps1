@@ -57,9 +57,7 @@ try {
     if (-not (Test-Path -LiteralPath $python)) { Run-UV venv --seed --python $managedPython $venv }
     $lock = Join-Path $PSScriptRoot 'requirements.lock.txt'
     if (-not (Test-Path -LiteralPath $lock)) { throw 'Pinned requirements.lock.txt is missing.' }
-    if ($config.name -eq 'TorchOptics') {
-        Run-UV pip install --python $python -r $lock --extra-index-url 'https://download.pytorch.org/whl/cu128' --index-strategy unsafe-best-match
-    } else { Run-UV pip install --python $python -r $lock }
+    Run-UV pip install --python $python -r $lock
     if ($config.mode -eq 'source') {
         $target = $root
         if ($config.extras) { $target += '[' + $config.extras + ']' }

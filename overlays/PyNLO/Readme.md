@@ -3,7 +3,7 @@
 - 소스: https://github.com/pyNLO/PyNLO
 - 버전: 0.1.2
 - 고정 commit: `9a1a9ec9c3cccd858543ac984ac8895285d286c0`
-- 실행환경: Python 3.10.20 .venv + 별도 CPython runtime
+- 실행환경: Python 3.11.15 .venv + 별도 CPython runtime
 - 원본 README는 `README.upstream.md` 또는 `README.rst`에 보존합니다.
 
 ## 장점
@@ -12,7 +12,7 @@
 
 ## 단점과 한계
 
-README는 Python2 중심으로 오래되었지만 현재 소스를 Python3.10에서 검증했습니다. np.float 등 과거 API 때문에 NumPy1.23.5/SciPy1.10.1을 고정합니다. 횡방향 diffraction/walk-off와 벌크 포화이득을 일반적으로 대신하지 않습니다.
+README는 Python2 중심으로 오래되었지만 이 배포본은 CPython 3.11용 wheel을 사용합니다. np.float 등 과거 API 때문에 NumPy1.23.5/SciPy1.10.1을 고정합니다. 횡방향 diffraction/walk-off와 벌크 포화이득을 일반적으로 대신하지 않습니다.
 
 ## 사용처
 

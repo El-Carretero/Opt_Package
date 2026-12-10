@@ -28,7 +28,7 @@ PyTorch 기반 GPU 파동광학, 자동미분과 광학소자 최적화를 지�
 - `install\logs\install.log`: 설치·의존성·계산 검증 로그
 - `install\smoke_test.py`: 검증 계산 코드
 
-PyTorch `2.11.0+cu128`을 고정했다. 설치 시 사용 가능한 CUDA GPU 또는 CPU에서 작은 전파·자동미분 계산을 검증한다. 별도 CUDA Toolkit 설치는 필요하지 않다.
+PyTorch `2.14.1+cu126`을 고정했다. 설치 시 사용 가능한 CUDA GPU 또는 CPU에서 작은 전파·자동미분 계산을 검증한다. 별도 CUDA Toolkit 설치는 필요하지 않다.
 
 원 저자 설명과 라이선스는 `README.upstream.md` 또는 `README.rst` 및 `LICENSE`를 확인한다. 이 설치의 smoke test는 실행 가능성을 확인하며 과학 모델 전체의 검증을 뜻하지 않는다.
 
