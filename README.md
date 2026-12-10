@@ -6,13 +6,18 @@
 
 ## 새 컴퓨터에서 실행
 
-**64비트 Windows PowerShell**에서 다음 세 줄을 실행합니다. Git이나 기존 Python 설치, GitHub 로그인은 필요하지 않습니다.
+**64비트 Windows PowerShell**에서 아래 블록을 실행합니다. Git이나 기존 Python 설치, GitHub 로그인은 필요하지 않습니다.
 
 ```powershell
-$setup = Join-Path $env:TEMP 'Opt_Package-bootstrap.ps1'
-Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/El-Carretero/Opt_Package/main/bootstrap.ps1' -OutFile $setup
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File $setup -InstallPrerequisites
+$ref = '1c42e2866aa539e4a080aaa256d7a892658e6733'
+$expected = '1ab30cd7f30d816019f609fba9bbf2dcb1b91a81c0e3d28165cf6d2a63dc0d94'
+$setup = Join-Path ([IO.Path]::GetTempPath()) ("Opt_Package-" + [guid]::NewGuid() + ".ps1")
+Invoke-WebRequest -ErrorAction Stop -UseBasicParsing "https://raw.githubusercontent.com/El-Carretero/Opt_Package/$ref/bootstrap.ps1" -OutFile $setup
+if ((Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash -ne $expected) { throw 'Bootstrap SHA-256 mismatch' }
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File $setup -Ref $ref -InstallPrerequisites
 ```
+
+위 두 고정값은 이 배포본의 설치 코드와 최초 스크립트를 지정합니다. 이미 설치한 이전 스냅샷을 보관하려면 새 패키지와 설치 대상 폴더를 선택하세요.
 
 기본 위치는 실제 Windows 바탕화면의 `Opt_Package`(설치 코드)와 `Opt_sim`(18개 소스·환경)입니다. 다운로드한 설치 코드의 정확한 commit은 `Opt_Package/.downloaded-commit`에 남습니다. `ExecutionPolicy Bypass`는 해당 프로세스에만 적용하며 시스템 실행 정책을 변경하지 않습니다.
 
@@ -44,7 +49,7 @@ wsl --install -d Ubuntu-24.04
 WSL을 먼저 준비하지 않을 때에는 Windows용 16개를 설치하고, 나중에 WSL용 두 개를 추가할 수 있습니다.
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File $setup -SkipWSL -InstallPrerequisites
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File $setup -Ref $ref -SkipWSL -InstallPrerequisites
 # WSL 초기 설정을 마친 뒤:
 $package = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Opt_Package'
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$package\install.ps1" -Projects 'FEniCSx,HASEonGPU'
