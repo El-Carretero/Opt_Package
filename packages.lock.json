@@ -196,7 +196,7 @@
                          "sourceBytes":  11510189,
                          "overlay":  "overlays/pyLaserPulse",
                          "installer":  "install/install.ps1",
-                         "overlaySha256":  "c3799e2a4b4b261e44cd39f9f0f7d6fe74ea4e912cb31af9b3ab14de3a08eb91"
+                         "overlaySha256":  "a4c544696eb4e7fffb224146835621b4a60c8d2d34ffb8e5de0d729b98d063a3"
                      },
                      {
                          "name":  "PyFiberAmp",

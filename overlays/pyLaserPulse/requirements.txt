@@ -1,0 +1,7 @@
+matplotlib==3.7.1
+numpy==1.26.4
+psutil
+PyQt5
+PyQt5_sip
+scipy
+setuptools==84.2.1
