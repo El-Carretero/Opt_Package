@@ -32,6 +32,35 @@
         "require_last_push_approval": false,
         "required_review_thread_resolution": true
       }
+    },
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "required_status_checks": [
+          {
+            "context": "fixtures",
+            "integration_id": 15368
+          },
+          {
+            "context": "scientific-smoke (modelock_sim)",
+            "integration_id": 15368
+          },
+          {
+            "context": "scientific-smoke (PyNLO)",
+            "integration_id": 15368
+          },
+          {
+            "context": "scientific-smoke (PyFiberAmp)",
+            "integration_id": 15368
+          },
+          {
+            "context": "scientific-smoke (pyLaserPulse)",
+            "integration_id": 15368
+          }
+        ],
+        "strict_required_status_checks_policy": true,
+        "do_not_enforce_on_create": false
+      }
     }
   ]
 }

@@ -9,7 +9,7 @@
 **64비트 Windows PowerShell**에서 아래 블록을 실행합니다. Git이나 기존 Python 설치, GitHub 로그인은 필요하지 않습니다.
 
 ```powershell
-$ref = '1c42e2866aa539e4a080aaa256d7a892658e6733'
+$ref = '4b69ceee2c18fe3fe17a776a783ecea3c47ae1ca'
 $expected = '1ab30cd7f30d816019f609fba9bbf2dcb1b91a81c0e3d28165cf6d2a63dc0d94'
 $setup = Join-Path ([IO.Path]::GetTempPath()) ("Opt_Package-" + [guid]::NewGuid() + ".ps1")
 Invoke-WebRequest -ErrorAction Stop -UseBasicParsing "https://raw.githubusercontent.com/El-Carretero/Opt_Package/$ref/bootstrap.ps1" -OutFile $setup
