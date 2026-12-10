@@ -2,7 +2,7 @@
 param(
     [string]$Destination = (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Opt_sim'),
     [string]$PackageDirectory = (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Opt_Package'),
-    [string]$Ref = 'main',
+    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-fA-F]{40}$')][string]$Ref,
     [string[]]$Projects = @(),
     [switch]$Plan,
     [switch]$PrepareOnly,
@@ -14,7 +14,6 @@ param(
 $ErrorActionPreference='Stop'
 [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
 $repository='El-Carretero/Opt_Package'
-if ($Ref -notmatch '^[A-Za-z0-9_.-]+$') { throw 'Use a branch/tag name without slashes, or a full commit SHA.' }
 $packagePath=[IO.Path]::GetFullPath($PackageDirectory).TrimEnd('\','/')
 if (Test-Path -LiteralPath $packagePath) {
     throw "Package directory already exists: $packagePath. Run its install.ps1 to resume, or choose a new -PackageDirectory."
@@ -27,13 +26,7 @@ New-Item -ItemType Directory -Path $work | Out-Null
 $archive=Join-Path $work 'package.zip'
 $previousProgress=$ProgressPreference; $ProgressPreference='SilentlyContinue'
 try {
-    # Resolve once, then fetch exactly that commit. No Git installation or GitHub login is needed.
-    if ($Ref -match '^[0-9a-fA-F]{40}$') { $commit=$Ref.ToLowerInvariant() }
-    else {
-        $resolved=Invoke-RestMethod -Uri "https://api.github.com/repos/$repository/commits/$Ref" -Headers @{Accept='application/vnd.github+json';'User-Agent'='Opt-Package-bootstrap'}
-        $commit=$resolved.sha
-    }
-    if ($commit -notmatch '^[0-9a-f]{40}$') { throw 'GitHub did not return a valid commit.' }
+    $commit=$Ref.ToLowerInvariant()
     Invoke-WebRequest -UseBasicParsing -Uri "https://codeload.github.com/$repository/zip/$commit" -OutFile $archive
     if (Get-Command tar.exe -ErrorAction SilentlyContinue) {
         & tar.exe -xf $archive -C $work

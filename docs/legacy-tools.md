@@ -9,7 +9,7 @@
 | modelock_sim | CPython 3.11.15, w64devkit 2.11.0 CPU DLL | 64 bins, Kerr cavity 3 round trips, 웹 루트 HTTP 200 | CUDA Maxwell–Bloch diode 경로는 지원하지 않음. CPU 시험은 GPU 모델 검증이 아님 |
 | KLM-Sim | GNU Octave 11.3.0 Windows x64 | settings, MLSpatial, NLloss, SatGain | 원래 MATLAB 코드. 전체 2000회 oscillator 계산과 GUI 호환성은 검증 범위 밖 |
 | NPAmp 1.2.18 | 공식 Windows 배포에서 추출한 app-local Python 2.7 | 1 pulse 증폭, energy gain 1.32532784093 | VC++2008 x86 시스템 CRT 필요. 소스 수정의 재빌드는 별도 구형 도구체인 필요 |
-| PyNLO 0.1.2 | CPython 3.10.20, NumPy 1.23.5, SciPy 1.10.1 | 256점 sech pulse, 2 step SSFM, 출력 에너지 약 1e-12 J | 오래된 NumPy API를 위해 버전 고정. χ² 전체 경로·횡방향 효과 검증은 별도 |
+| PyNLO 0.1.2 | CPython 3.11.15, NumPy 1.23.5, SciPy 1.10.1 | 256점 sech pulse, 2 step SSFM, 출력 에너지 약 1e-12 J | 오래된 NumPy API를 위해 버전 고정. χ² 전체 경로·횡방향 효과 검증은 별도 |
 | pyLaserPulse 0.1.0 | CPython 3.11.15 | 512점 grid 및 200 fs sech pulse 생성 | 광섬유용. 벌크 Ti:Sapphire/Nd:YLF 모델로 바로 쓸 수 없음. 전체 active-fiber 전파 검증은 별도 |
 | PyFiberAmp 0.5.0 | CPython 3.11.15, NumPy 1.26.4, SciPy 1.12.0, Numba 0.59.1 | 0.1 m Yb fiber의 pump/signal/4 ASE bins steady-state 계산 | upstream Python3.9용 C++ addon은 사용하지 않음. coherent pulse 전파 모델이 아님 |
 

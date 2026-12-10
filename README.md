@@ -82,12 +82,12 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$package\install.ps1" -
 | RayOptics | 0.9.10 |
 | LightPipes | 2.1.5 |
 | Diffractio | 1.0.0 wheel + 지정 commit의 참고 소스 |
-| TorchOptics | 1.0.2, torch 2.11.0+cu128 |
+| TorchOptics | 1.0.2, torch 2.14.1+cu126 |
 | NPAmp | 1.2.18, 격리된 구형 실행환경 |
 | HASEonGPU | 2.1.1, CUDA 12.9, openPMD 0.17.1, WSL |
 | Luna.jl | 0.6.2, Julia 1.10.13, 별도 depot |
 | pychi | 배포 패키지 0.0.22 wheel + 지정 commit의 참고 소스 |
-| PyNLO | 0.1.2, Python 3.10.20 |
+| PyNLO | 0.1.2, Python 3.11.15 |
 | pyLaserPulse | 0.1.0, Python 3.11.15 |
 | PyFiberAmp | 0.5.0, Python/Numba 경로 |
 | FEniCSx | DOLFINx 0.11.0, PETSc 3.25.6, WSL |

@@ -9,14 +9,14 @@ kiwisolver==1.5.1
 matplotlib==3.7.5
 numpy==1.23.5
 packaging==26.3
-pillow==12.3.0
+pillow==13.0.0
 pyfftw==0.15.0
 pyparsing==3.3.3
 python-dateutil==3.0.0
 referencing==0.37.0
 rpds-py==0.30.0
 scipy==1.10.1
-setuptools==80.10.2
+setuptools==84.2.1
 six==1.17.0
 typing-extensions==4.16.0
 tzdata==2026.6

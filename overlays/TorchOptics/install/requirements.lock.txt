@@ -1,6 +1,6 @@
 contourpy==1.4.0
 cycler==0.12.1
-filelock==4.2.4
+filelock==4.3.0
 fonttools==4.68.0
 fsspec==2026.9.0
 Jinja2==3.1.6
@@ -15,8 +15,8 @@ pillow==13.0.0
 pip==26.3
 pyparsing==3.3.3
 python-dateutil==4.0.0
-setuptools==78.1.0
+setuptools==84.2.1
 sympy==1.14.0
-torch==2.11.0+cu128
+torch @ https://download-r2.pytorch.org/whl/cu126/torch-2.14.1%2Bcu126-cp312-cp312-win_amd64.whl#sha256=97e3bc87ea74367518b740d912a7f5259c25a3c8115bf5916abee1d53ff115a4
 typing_extensions==4.16.0
 tzdata==2026.6
